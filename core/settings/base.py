@@ -209,7 +209,7 @@ structlog.configure(
 DJANGO_STRUCTLOG_STATUS_4XX_LOG_LEVEL = logging.ERROR
 DJANGO_STRUCTLOG_COMMAND_LOGGING_ENABLED = True
 
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND: str = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = config(
     'DEFAULT_FROM_EMAIL',
     default='Django Template <noreply@example.com>',

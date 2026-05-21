@@ -3,7 +3,7 @@ PYTHON_PATH := $(shell pwd)
 export PYTHONPATH=$(PYTHON_PATH)
 export PYTHONUNBUFFERED=1
 
-.PHONY: all clean install test format lint run run-dev migrate migration help run-docker
+.PHONY: all clean install test format lint typecheck run run-dev migrate migration help run-docker
 
 # Misc Section
 help:
@@ -49,6 +49,9 @@ run-docker:
 # Lint Section
 lint:
 	@./scripts/lint.sh $(MODE)
+
+typecheck:
+	@uv run ty check
 
 # Migration Section
 
