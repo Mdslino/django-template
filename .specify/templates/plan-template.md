@@ -17,21 +17,36 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Language/Version**: Python 3.14
+**Primary Dependencies**: Django 5, pytest-django, Ruff, ty, uv [add feature-specific dependencies or N/A]
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: pytest with `core.settings.tests` through pytest-django
+**Target Platform**: Django web application/runtime container
+**Project Type**: Django template web application
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: Preserve settings split; use `uv`; keep auth/navigation backend-enforced; keep JS progressive; maintain accessible server-rendered UX
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Settings boundary: Does the plan preserve `core/settings/base.py`, `local.py`,
+  `tests.py`, and `production.py`, with production requiring explicit secure
+  configuration?
+- uv/tooling: Are all commands and dependency changes handled with `uv`, Ruff,
+  `ty`, and pytest, with no alternate package manager, type checker, or `mypy`?
+- Django conventions: Does the design use Django APIs for URLs, auth, settings,
+  responses, forms, validation, and templates, without speculative apps or
+  abstractions?
+- Tests: Are focused tests planned under `tests/` for behavior changes using
+  `core.settings.tests` through pytest-django?
+- Production safety: Are environment-driven configuration, input validation,
+  exception paths, and backend-enforced auth/navigation addressed?
+- Accessible UX: Do template and `static/js/` changes preserve semantic,
+  keyboard-friendly, progressively enhanced server-rendered flows?
+- CI contract: Does the plan preserve Python 3.14, `uv sync --locked`, lint,
+  `ty`, and pytest in GitHub Actions?
 
 ## Project Structure
 
@@ -56,39 +71,22 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
+core/
+├── settings/
+├── urls.py
+├── asgi.py
+└── wsgi.py
+templates/
+├── base.html
+└── ...
+static/
+└── js/
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── test_settings.py
+└── test_views/
+.github/
+└── workflows/
+    └── ci.yml
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

@@ -8,7 +8,9 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Behavior changes MUST include focused tests under `tests/` using
+`core.settings.tests` through pytest-django. Include tests for user-visible,
+security-relevant, and regression behavior.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -20,10 +22,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Django project**: `core/`, `templates/`, `static/js/`, `tests/` at repository root
+- **Settings**: `core/settings/base.py`, `local.py`, `tests.py`, `production.py`
+- **CI**: `.github/workflows/ci.yml`
+- Include exact repository-relative file paths in every task
 
 <!-- 
   ============================================================================
@@ -48,9 +50,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Confirm affected Django files and settings modules from the implementation plan
+- [ ] T002 If dependencies change, update `pyproject.toml` and `uv.lock` with `uv`
+- [ ] T003 [P] Confirm Ruff, `ty`, pytest, and Makefile targets remain the active tooling
 
 ---
 
@@ -62,12 +64,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Preserve settings split across `core/settings/base.py`, `local.py`, `tests.py`, and `production.py`
+- [ ] T005 [P] Define backend-enforced auth, navigation, and permission behavior
+- [ ] T006 [P] Define form, serializer, or view-boundary validation
+- [ ] T007 Create required models and migrations only if model changes require them
+- [ ] T008 Configure intentional, tested error paths without broad exception handling
+- [ ] T009 Keep production configuration environment-driven and fail-loud
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +81,21 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Focused pytest for [user-visible/security/regression behavior] in tests/test_[name].py
+- [ ] T011 [P] [US1] Django client test for [user journey] in tests/test_views/test_[name].py
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Update Django view/form/template code in [exact path]
+- [ ] T013 [P] [US1] Update progressive JavaScript in static/js/[file].js if needed
+- [ ] T014 [US1] Add or update models and migrations only if required
+- [ ] T015 [US1] Implement URL/view/template behavior with Django APIs
+- [ ] T016 [US1] Add boundary validation and intentional error handling
+- [ ] T017 [US1] Add logging for security-relevant or operational behavior if needed
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,16 +107,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Focused pytest for [user-visible/security/regression behavior] in tests/test_[name].py
+- [ ] T019 [P] [US2] Django client test for [user journey] in tests/test_views/test_[name].py
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T020 [P] [US2] Update Django view/form/template code in [exact path]
+- [ ] T021 [US2] Implement backend-enforced validation or permission behavior
+- [ ] T022 [US2] Implement feature behavior in [exact path]
 - [ ] T023 [US2] Integrate with User Story 1 components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
@@ -127,16 +129,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Focused pytest for [user-visible/security/regression behavior] in tests/test_[name].py
+- [ ] T025 [P] [US3] Django client test for [user journey] in tests/test_views/test_[name].py
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Update Django view/form/template code in [exact path]
+- [ ] T027 [US3] Implement backend-enforced validation or permission behavior
+- [ ] T028 [US3] Implement feature behavior in [exact path]
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -153,8 +155,10 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Additional focused tests in tests/
 - [ ] TXXX Security hardening
+- [ ] TXXX Accessibility and no-JavaScript fallback review for templates and static JS
+- [ ] TXXX Run `make lint`, `make typecheck`, `make test`, or `make pipeline`
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -198,13 +202,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all tests for User Story 1 together:
+Task: "Focused pytest for [behavior] in tests/test_[name].py"
+Task: "Django client test for [journey] in tests/test_views/test_[name].py"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch independent implementation work:
+Task: "Update template in templates/[path].html"
+Task: "Update progressive JavaScript in static/js/[file].js"
 ```
 
 ---

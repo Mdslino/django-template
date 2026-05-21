@@ -74,6 +74,10 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- What secure production configuration is required for this feature to fail
+  loudly instead of silently using unsafe defaults?
+- Which auth, navigation, or validation behaviors must continue to work without
+  relying on JavaScript?
 
 ## Requirements *(mandatory)*
 
@@ -89,6 +93,10 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-900**: System MUST preserve the Django settings boundary between local,
+  test, and production behavior for any configuration touched by this feature
+- **FR-901**: System MUST keep core auth and navigation protections enforced by
+  the backend; JavaScript enhancements MUST NOT be the only enforcement layer
 
 *Example of marking unclear requirements:*
 
