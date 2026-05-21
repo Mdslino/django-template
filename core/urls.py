@@ -19,12 +19,17 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
+from health_check.views import HealthCheckView
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
+    path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),
-    path('health/', include('health_check.urls')),
-
+    path(
+        'health/',
+        HealthCheckView.as_view(checks=('health_check.checks.Database',)),
+        name='health_check_home',
+    ),
 ]
 
 if settings.DEBUG:
