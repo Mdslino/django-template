@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Função para validar email
+    // Validate email.
     function validateEmail(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(email);
     }
 
-    // Função para mostrar mensagem de erro
+    // Show an error message.
     function showError(input, message) {
         const formControl = input.parentElement;
         const errorDiv = formControl.querySelector('.invalid-feedback') || document.createElement('div');
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
         input.classList.add('is-invalid');
     }
 
-    // Função para remover mensagem de erro
+    // Remove an error message.
     function removeError(input) {
         const formControl = input.parentElement;
         const errorDiv = formControl.querySelector('.invalid-feedback');
@@ -27,46 +27,45 @@ document.addEventListener('DOMContentLoaded', function() {
         input.classList.remove('is-invalid');
     }
 
-    // Validação de email
+    // Email validation.
     const emailInput = document.getElementById('id_email') || document.getElementById('id_login');
     if (emailInput) {
         emailInput.addEventListener('blur', function() {
             if (!validateEmail(this.value)) {
-                showError(this, 'Por favor, insira um email válido');
+                showError(this, 'Please enter a valid email address');
             } else {
                 removeError(this);
             }
         });
     }
 
-    // Validação de senhas (apenas na página de cadastro)
+    // Password validation for registration pages.
     const password1 = document.getElementById('id_password1');
     const password2 = document.getElementById('id_password2');
     
     if (password1 && password2) {
-        // Validação de força da senha
+        // Password strength validation.
         password1.addEventListener('input', function() {
             if (this.value.length < 8) {
-                showError(this, 'A senha deve ter pelo menos 8 caracteres');
+                showError(this, 'Password must be at least 8 characters');
             } else {
                 removeError(this);
             }
         });
 
-        // Validação de confirmação de senha
+        // Password confirmation validation.
         password2.addEventListener('input', function() {
             if (this.value !== password1.value) {
-                showError(this, 'As senhas não coincidem');
+                showError(this, 'Passwords do not match');
             } else {
                 removeError(this);
             }
         });
     }
 
-    // --- Validação visual das regras de senha ---
+    // --- Visual password rule validation ---
     function isCommonPassword(pw) {
-        // Lista reduzida de senhas comuns para exemplo
-        const common = ["123456", "password", "qwerty", "abc123", "senha", "111111"];
+        const common = ["123456", "password", "qwerty", "abc123", "letmein", "111111"];
         return common.includes(pw.toLowerCase());
     }
     const ruleLength = document.getElementById('rule-length');
@@ -77,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!password1) return;
         const pw = password1.value;
         const email = emailInput ? emailInput.value : '';
-        // Regra: mínimo de 8 caracteres
+        // Rule: at least 8 characters.
         if (ruleLength) {
             if (pw.length >= 8) {
                 ruleLength.classList.remove('text-danger');
@@ -87,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleLength.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser totalmente numérica
+        // Rule: cannot be entirely numeric.
         if (ruleNumeric) {
             if (!/^\d+$/.test(pw) || pw.length === 0) {
                 ruleNumeric.classList.remove('text-danger');
@@ -97,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleNumeric.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser uma senha comum
+        // Rule: cannot be a common password.
         if (ruleCommon) {
             if (!isCommonPassword(pw) || pw.length === 0) {
                 ruleCommon.classList.remove('text-danger');
@@ -107,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleCommon.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser similar ao email
+        // Rule: cannot be similar to the email address.
         if (ruleSimilar) {
             if (email && pw && !pw.toLowerCase().includes(email.toLowerCase().split('@')[0])) {
                 ruleSimilar.classList.remove('text-danger');
@@ -128,26 +127,26 @@ document.addEventListener('DOMContentLoaded', function() {
         emailInput.addEventListener('input', validatePasswordRules);
     }
 
-    // Validação do formulário antes do envio
+    // Validate the form before submission.
     const form = document.querySelector('form');
     if (form) {
         form.addEventListener('submit', function(e) {
             let isValid = true;
 
-            // Validar email
+            // Validate email.
             if (emailInput && !validateEmail(emailInput.value)) {
-                showError(emailInput, 'Por favor, insira um email válido');
+                showError(emailInput, 'Please enter a valid email address');
                 isValid = false;
             }
 
-            // Validar senhas na página de cadastro
+            // Validate passwords on the registration page.
             if (password1 && password2) {
                 if (password1.value.length < 8) {
-                    showError(password1, 'A senha deve ter pelo menos 8 caracteres');
+                    showError(password1, 'Password must be at least 8 characters');
                     isValid = false;
                 }
                 if (password1.value !== password2.value) {
-                    showError(password2, 'As senhas não coincidem');
+                    showError(password2, 'Passwords do not match');
                     isValid = false;
                 }
             }

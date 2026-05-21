@@ -17,6 +17,17 @@ uv run manage.py migrate
 uv run manage.py runserver
 ```
 
+For Docker-based development with hot reload:
+
+```bash
+make run-docker
+```
+
+The Docker Compose app service bind-mounts the project into `/app` and runs
+Django's development server, so template and Python changes reload without
+rebuilding the image. The container's Linux virtual environment is kept in a
+separate named volume at `/app/.venv`.
+
 Local settings default to SQLite and an unsafe development-only secret key so a
 fresh checkout can boot. Set `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, and
 `CSRF_TRUSTED_ORIGINS` in real environments.

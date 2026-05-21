@@ -1,0 +1,32 @@
+{% load i18n %}
+{% load socialaccount %}
+
+<div class="auth-divider my-4">
+    <span>{% trans "or continue with" %}</span>
+</div>
+
+<div class="d-grid gap-2">
+    {% if google_oauth_enabled %}
+        <a href="{% provider_login_url 'google' process=process %}" class="btn btn-outline-secondary auth-social-button">
+            <span class="auth-provider-mark auth-provider-google" aria-hidden="true">G</span>
+            <span>{{ action_label }} Google</span>
+        </a>
+    {% else %}
+        <button type="button" class="btn btn-outline-secondary auth-social-button" disabled>
+            <span class="auth-provider-mark auth-provider-google" aria-hidden="true">G</span>
+            <span>{% trans "Google login unavailable" %}</span>
+        </button>
+    {% endif %}
+
+    {% if microsoft_oauth_enabled %}
+        <a href="{% provider_login_url 'microsoft' process=process %}" class="btn btn-outline-secondary auth-social-button">
+            <span class="auth-provider-mark auth-provider-microsoft" aria-hidden="true">M</span>
+            <span>{{ action_label }} Microsoft</span>
+        </a>
+    {% else %}
+        <button type="button" class="btn btn-outline-secondary auth-social-button" disabled>
+            <span class="auth-provider-mark auth-provider-microsoft" aria-hidden="true">M</span>
+            <span>{% trans "Microsoft login unavailable" %}</span>
+        </button>
+    {% endif %}
+</div>

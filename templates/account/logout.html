@@ -2,18 +2,18 @@
 
 {% load i18n %}
 
+{% block title %}{% trans "Logout" %}{% endblock %}
+
 {% block content %}
-<div class="container" style="max-width: 400px; margin: 40px auto;">
-    <div class="card shadow-sm">
-        <div class="card-body text-center">
-            <h2 class="mb-3">{% trans "Deseja sair?" %}</h2>
-            <p class="mb-4">{% trans "Tem certeza de que deseja sair da sua conta?" %}</p>
-            <form method="post" action="{% url 'account_logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger w-100 mb-2">{% trans "Sim, sair" %}</button>
-            </form>
-            <a href="/" class="btn btn-outline-secondary w-100">{% trans "Cancelar" %}</a>
-        </div>
-    </div>
+<div class="auth-shell">
+    <section class="auth-panel text-center" aria-labelledby="logout-title">
+        <h1 id="logout-title" class="h3 mb-3">{% trans "Sign out?" %}</h1>
+        <p class="text-muted mb-4">{% trans "You can sign back in at any time with email, Google, or Microsoft." %}</p>
+        <form method="post" action="{% url 'account_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger w-100 mb-2">{% trans "Sign out" %}</button>
+        </form>
+        <a href="/" class="btn btn-outline-secondary w-100">{% trans "Cancel" %}</a>
+    </section>
 </div>
 {% endblock %} 

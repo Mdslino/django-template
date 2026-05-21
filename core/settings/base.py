@@ -48,6 +48,7 @@ EXTERNAL_APPS = [
     'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.microsoft',
     'django_extensions',
     'django_structlog',
     'rest_framework',
@@ -86,6 +87,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.social_login_status',
             ],
         },
     },
@@ -127,7 +129,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'pt-br'
+LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
 
@@ -246,6 +248,11 @@ REST_FRAMEWORK = {
 
 GOOGLE_OAUTH_CLIENT_ID = config('GOOGLE_OAUTH_CLIENT_ID', default='')
 GOOGLE_OAUTH_CLIENT_SECRET = config('GOOGLE_OAUTH_CLIENT_SECRET', default='')
+MICROSOFT_OAUTH_CLIENT_ID = config('MICROSOFT_OAUTH_CLIENT_ID', default='')
+MICROSOFT_OAUTH_CLIENT_SECRET = config(
+    'MICROSOFT_OAUTH_CLIENT_SECRET',
+    default='',
+)
 
 SOCIALACCOUNT_PROVIDERS = {}
 if GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET:
@@ -258,6 +265,21 @@ if GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET:
                 'scope': ['profile', 'email'],
                 'auth_params': {
                     'access_type': 'online',
+                },
+            },
+        }
+    }
+
+if MICROSOFT_OAUTH_CLIENT_ID and MICROSOFT_OAUTH_CLIENT_SECRET:
+    SOCIALACCOUNT_PROVIDERS['microsoft'] = {
+        'APP': {
+            'client_id': MICROSOFT_OAUTH_CLIENT_ID,
+            'secret': MICROSOFT_OAUTH_CLIENT_SECRET,
+            'key': '',
+            'settings': {
+                'scope': ['User.Read'],
+                'auth_params': {
+                    'prompt': 'select_account',
                 },
             },
         }

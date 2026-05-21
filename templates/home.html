@@ -1,101 +1,138 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "Início" %}{% endblock %}
+{% block title %}{% trans "Home" %}{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<div class="container py-5">
-    <div class="row align-items-center">
+<section class="py-4 py-lg-5">
+    <div class="row align-items-center g-4">
         <div class="col-lg-6">
-            <h1 class="display-4 fw-bold mb-4">{% trans "Bem-vindo ao Meu Site" %}</h1>
+            <span class="badge text-bg-primary mb-3">{% trans "Django starter" %}</span>
+            <h1 class="display-5 fw-bold mb-4">{% trans "Welcome to My Site" %}</h1>
             <p class="lead text-muted mb-4">
-                {% trans "Uma plataforma moderna e intuitiva para gerenciar suas tarefas e projetos de forma eficiente." %}
+                {% trans "A modern, intuitive platform for managing your tasks and projects efficiently." %}
             </p>
             {% if not user.is_authenticated %}
             <div class="d-grid gap-2 d-md-flex">
                 <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg px-4 me-md-2">
-                    {% trans "Começar Agora" %}
+                    {% trans "Get Started" %}
                 </a>
                 <a href="{% url 'account_login' %}" class="btn btn-outline-secondary btn-lg px-4">
-                    {% trans "Entrar" %}
+                    {% trans "Login" %}
                 </a>
             </div>
             {% endif %}
         </div>
-        <div class="col-lg-6 d-none d-lg-block">
-            <img src="https://via.placeholder.com/600x400" alt="Hero Image" class="img-fluid rounded shadow">
+        <div class="col-lg-6">
+            <div class="card border-primary-subtle">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold">{% trans "Project health" %}</span>
+                    <span class="badge text-bg-success">{% trans "Online" %}</span>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center justify-content-between px-0">
+                            <span>{% trans "Authentication" %}</span>
+                            <span class="badge text-bg-primary">{% trans "Ready" %}</span>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center justify-content-between px-0">
+                            <span>{% trans "OAuth providers" %}</span>
+                            <span class="badge text-bg-secondary">{% trans "Google + Microsoft" %}</span>
+                        </div>
+                        <div class="list-group-item px-0">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span>{% trans "Setup progress" %}</span>
+                                <span class="small text-body-secondary">80%</span>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="{% trans 'Setup progress' %}" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-body-secondary">
+                    {% trans "Built with Halfmoon components and runtime theming." %}
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- Features Section -->
-<div class="container py-5">
-    <h2 class="text-center mb-5">{% trans "Recursos Principais" %}</h2>
+<section class="py-4 py-lg-5">
+    <div class="d-flex align-items-end justify-content-between gap-3 mb-4">
+        <div>
+            <span class="text-body-secondary small text-uppercase">{% trans "Foundation" %}</span>
+            <h2 class="mb-0">{% trans "Key Features" %}</h2>
+        </div>
+        <a href="{% url 'health_check_home' %}" class="btn btn-secondary d-none d-sm-inline-flex">
+            <i class="bi bi-activity me-2" aria-hidden="true"></i>
+            {% trans "System status" %}
+        </a>
+    </div>
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
+            <div class="card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3">
+                    <div class="feature-icon text-bg-primary mb-3">
                         <i class="bi bi-shield-check"></i>
                     </div>
-                    <h3 class="h5 mb-3">{% trans "Segurança" %}</h3>
+                    <h3 class="h5 mb-3">{% trans "Security" %}</h3>
                     <p class="text-muted mb-0">
-                        {% trans "Sua segurança é nossa prioridade. Utilizamos as melhores práticas de proteção de dados." %}
+                        {% trans "Your security is our priority. We use proven best practices for data protection." %}
                     </p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
+            <div class="card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3">
+                    <div class="feature-icon text-bg-primary mb-3">
                         <i class="bi bi-lightning-charge"></i>
                     </div>
                     <h3 class="h5 mb-3">{% trans "Performance" %}</h3>
                     <p class="text-muted mb-0">
-                        {% trans "Sistema otimizado para máxima performance e melhor experiência do usuário." %}
+                        {% trans "An optimized system built for strong performance and a better user experience." %}
                     </p>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
+            <div class="card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3">
+                    <div class="feature-icon text-bg-primary mb-3">
                         <i class="bi bi-phone"></i>
                     </div>
-                    <h3 class="h5 mb-3">{% trans "Responsivo" %}</h3>
+                    <h3 class="h5 mb-3">{% trans "Responsive" %}</h3>
                     <p class="text-muted mb-0">
-                        {% trans "Interface adaptável a qualquer dispositivo, do desktop ao smartphone." %}
+                        {% trans "A flexible interface that adapts to any device, from desktop to smartphone." %}
                     </p>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- CTA Section -->
-<div class="container py-5">
+<section class="py-4 py-lg-5">
     <div class="row justify-content-center">
         <div class="col-lg-8 text-center">
-            <h2 class="mb-4">{% trans "Pronto para começar?" %}</h2>
+            <h2 class="mb-4">{% trans "Ready to get started?" %}</h2>
             <p class="lead text-muted mb-4">
-                {% trans "Junte-se a milhares de usuários que já estão aproveitando nossa plataforma." %}
+                {% trans "Join thousands of users already getting value from our platform." %}
             </p>
             {% if not user.is_authenticated %}
             <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg px-5">
-                {% trans "Criar Conta Grátis" %}
+                {% trans "Create a Free Account" %}
             </a>
             {% endif %}
         </div>
     </div>
-</div>
+</section>
 {% endblock %}
 
 {% block extra_js %}
-<!-- Bootstrap Icons -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
     .feature-icon {
         width: 4rem;
@@ -104,6 +141,7 @@
         align-items: center;
         justify-content: center;
         font-size: 2rem;
+        border-radius: var(--bs-border-radius);
     }
 </style>
 {% endblock %} 

@@ -4,19 +4,21 @@
 {% load i18n %}
 {% load account socialaccount %}
 
+{% block title %}{% trans "Social Login" %}{% endblock %}
+
 {% block content %}
 <div class="container" style="max-width: 400px; margin: 40px auto;">
-    <h2 class="mb-4 text-center">{% trans "Confirmação de login social" %}</h2>
+    <h2 class="mb-4 text-center">{% trans "Social login confirmation" %}</h2>
     <div class="alert alert-info text-center" role="alert">
         {% blocktrans with provider=provider.name %}
-        Você está prestes a conectar sua conta {{ provider }}. Deseja continuar?
+        You are about to connect your {{ provider }} account. Do you want to continue?
         {% endblocktrans %}
     </div>
     <form method="post" action="">
         {% csrf_token %}
-        <button type="submit" class="btn btn-primary w-100 mb-2">{% trans "Sim, continuar" %}</button>
+        <button type="submit" class="btn btn-primary w-100 mb-2">{% trans "Yes, continue" %}</button>
     </form>
-    <a href="{% url 'account_login' %}" class="btn btn-outline-secondary w-100">{% trans "Cancelar e voltar ao login" %}</a>
+    <a href="{% url 'login' %}" class="btn btn-outline-secondary w-100">{% trans "Cancel and return to login" %}</a>
 </div>
 {% endblock %}
 

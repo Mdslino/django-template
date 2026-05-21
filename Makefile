@@ -44,7 +44,7 @@ run-dev:
 run-docker:
 	@echo "Running docker-compose"
 	@docker compose up --build -d app
-	@echo "App is running on http://localhost:8000"
+	@echo "App is running on http://localhost:8000 with hot reload enabled"
 
 # Lint Section
 lint:

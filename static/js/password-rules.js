@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Função para verificar se a senha é comum
+    // Check whether the password is common.
     function isCommonPassword(pw) {
-        const common = ["123456", "password", "qwerty", "abc123", "senha", "111111"];
+        const common = ["123456", "password", "qwerty", "abc123", "letmein", "111111"];
         return common.includes(pw.toLowerCase());
     }
 
-    // Seletores dos campos
+    // Field selectors.
     const passwordInput = document.getElementById('id_password1') || document.getElementById('id_password');
     const emailInput = document.getElementById('id_email') || document.getElementById('id_login');
     const ruleLength = document.getElementById('rule-length');
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!passwordInput) return;
         const pw = passwordInput.value;
         const email = emailInput ? emailInput.value : '';
-        // Regra: mínimo de 8 caracteres
+        // Rule: at least 8 characters.
         if (ruleLength) {
             if (pw.length >= 8) {
                 ruleLength.classList.remove('text-danger');
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleLength.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser totalmente numérica
+        // Rule: cannot be entirely numeric.
         if (ruleNumeric) {
             if (!/^\d+$/.test(pw) || pw.length === 0) {
                 ruleNumeric.classList.remove('text-danger');
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleNumeric.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser uma senha comum
+        // Rule: cannot be a common password.
         if (ruleCommon) {
             if (!isCommonPassword(pw) || pw.length === 0) {
                 ruleCommon.classList.remove('text-danger');
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 ruleCommon.classList.remove('text-success');
             }
         }
-        // Regra: não pode ser similar ao email
+        // Rule: cannot be similar to the email address.
         if (ruleSimilar) {
             if (email && pw && !pw.toLowerCase().includes(email.toLowerCase().split('@')[0])) {
                 ruleSimilar.classList.remove('text-danger');

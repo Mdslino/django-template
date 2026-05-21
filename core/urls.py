@@ -18,11 +18,26 @@ Including another URLconf
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic import TemplateView
+from django.views.generic import RedirectView, TemplateView
 from health_check.views import HealthCheckView
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
+    path(
+        'login/',
+        RedirectView.as_view(pattern_name='account_login', permanent=False),
+        name='login',
+    ),
+    path(
+        'register/',
+        RedirectView.as_view(pattern_name='account_signup', permanent=False),
+        name='register',
+    ),
+    path(
+        'logout/',
+        RedirectView.as_view(pattern_name='account_logout', permanent=False),
+        name='logout',
+    ),
     path('accounts/', include('allauth.urls')),
     path('admin/', admin.site.urls),
     path(

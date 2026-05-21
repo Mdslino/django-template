@@ -1,5 +1,6 @@
 volumes:
   postgres_data: { }
+  app_venv: { }
 
 x-app: &x-app
   build:
@@ -15,7 +16,10 @@ services:
     <<: *x-app
     ports:
       - "8000:8000"
-    command: gunicorn -c gunicorn.conf.py core.wsgi:application
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+      - app_venv:/app/.venv
     healthcheck:
       test: [ "CMD", "curl", "-f", "http://localhost:8000/health/" ]
       interval: 30s
