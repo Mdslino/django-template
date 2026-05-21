@@ -3,7 +3,7 @@
 **/.classpath
 **/.dockerignore
 **/.env
-**/.docker.env
+**/.compose.local.env
 **/.tests.env
 **/.git
 **/.gitignore

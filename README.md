@@ -17,22 +17,22 @@ uv run manage.py migrate
 uv run manage.py runserver
 ```
 
-For Docker-based development with hot reload:
+For Docker-based local development with hot reload:
 
 ```bash
-cp .docker.env.example .docker.env
 make run-docker
 ```
 
-The Docker Compose app service bind-mounts the project into `/app` and runs
-Django's development server, so template and Python changes reload without
-rebuilding the image. The container's Linux virtual environment is kept in a
-separate named volume at `/app/.venv`.
+The Docker Compose file is local-only. Its app service bind-mounts the project
+into `/app` and runs Django's development server, so template and Python changes
+reload without rebuilding the image. The container's Linux virtual environment
+is kept in a separate named volume at `/app/.venv`.
 
 Local settings default to SQLite and an unsafe development-only secret key so a
-fresh checkout can boot. `.docker.env.example` and `.tests.env.example` contain
-development-only sample values. Set `SECRET_KEY`, `DATABASE_URL`,
-`ALLOWED_HOSTS`, and `CSRF_TRUSTED_ORIGINS` explicitly in real environments.
+fresh checkout can boot. `.compose.local.env` is versioned because it is only for
+local Docker Compose, and `.tests.env.example` is only a test-settings sample.
+Set `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, and `CSRF_TRUSTED_ORIGINS`
+explicitly in real environments.
 
 ## Checks
 
@@ -59,4 +59,4 @@ Use `core.settings.production` with a long random `SECRET_KEY`, explicit
 The Docker image defaults to collecting static files and starting Gunicorn with
 `gunicorn.conf.py`. Run it behind a buffering reverse proxy and serve
 `STATIC_ROOT` (`/app/staticfiles`) with your platform, CDN, WhiteNoise, or web
-server of choice.
+server of choice. Do not use `docker-compose.yaml` for production.

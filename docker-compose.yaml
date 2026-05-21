@@ -1,3 +1,7 @@
+# Local development only. Production deployments should run the Docker image
+# through the target platform's process manager, networking, database, and
+# secret-management setup.
+
 volumes:
   postgres_data: { }
   app_venv: { }
@@ -6,7 +10,7 @@ x-app: &x-app
   build:
     context: .
     dockerfile: Dockerfile
-  env_file: .docker.env
+  env_file: .compose.local.env
   depends_on: &x-app-depends_on
     db:
       condition: service_healthy
