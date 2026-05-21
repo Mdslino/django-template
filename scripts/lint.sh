@@ -13,9 +13,10 @@ echo -e "${GREEN}Running linting...${NC}"
 # Run ruff in format mode if MODE is set to fix
 if [ "$1" = "fix" ]; then
   echo -e "${RED}Fixing linting errors...${NC}"
-  ruff check --select I --fix
-  ruff format
+  uv run ruff check --fix .
+  uv run ruff format .
 else
   echo -e "${RED}Checking linting errors...${NC}"
-  ruff check --select I
+  uv run ruff check .
+  uv run ruff format --check .
 fi

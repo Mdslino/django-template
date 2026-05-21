@@ -35,6 +35,12 @@ fresh checkout can boot. Set `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, and
 ## Checks
 
 ```bash
+make pipeline
+```
+
+Or run the stages individually:
+
+```bash
 uv run manage.py check
 uv run pytest
 uv run ruff check .
