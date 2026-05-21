@@ -3,7 +3,7 @@ name = "django-template"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "dj-database-url>=2.2.0",
     "django-allauth[socialaccount]>=65.0.0",
@@ -42,7 +42,7 @@ dev = [
 [tool.ruff]
 line-length = 79
 indent-width = 4
-target-version = 'py311'
+target-version = 'py314'
 exclude = [
     ".bzr",
     ".direnv",
@@ -75,7 +75,7 @@ exclude = [
 lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [tool.ruff.format]
-# Like Black, use double quotes for strings.
+# Use single quotes to match this template's Python style.
 quote-style = "single"
 
 # Like Black, indent with spaces, rather than tabs.
@@ -89,6 +89,3 @@ line-ending = "auto"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "core.settings.tests"
-env_files = [
-    ".tests.env"
-]
